@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Admin | Management Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;700&family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #020202; --text-main: #ffffff; --accent: #2ecc71; 
+            --glass: rgba(255, 255, 255, 0.05); --card-border: rgba(255, 255, 255, 0.1);
+        }
+        body.light-mode {
+            --bg-body: #f4f7f5; --text-main: #121212; 
+            --glass: rgba(0, 0, 0, 0.03); --card-border: rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Cormorant Garamond', serif; transition: 0.5s; min-height: 100vh; padding-top: 100px; }
+
+        [lang="ar"] { direction: rtl; font-family: 'Cairo', sans-serif; }
+        [lang="ar"] body, [lang="ar"] h2, [lang="ar"] th, [lang="ar"] td, [lang="ar"] button { font-family: 'Cairo', sans-serif !important; }
+
+        /* --- هيدر الآدمن المطور --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px; padding: 0 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .admin-logo { font-family: 'Cinzel', serif; font-size: 20px; letter-spacing: 3px; color: var(--accent); }
+        
+        .admin-nav { display: flex; align-items: center; gap: 30px; }
+        .admin-nav a { text-decoration: none; color: var(--text-main); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; opacity: 0.7; transition: 0.3s; }
+        .admin-nav a:hover { opacity: 1; color: var(--accent); }
+
+        .controls { display: flex; align-items: center; gap: 20px; }
+        
+        /* مود التبديل */
+        .theme-switch { display: inline-block; height: 24px; position: relative; width: 48px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #1a3a2e; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; border: 1px solid var(--card-border); }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 16px; left: 4px; position: absolute; transition: .4s; width: 16px; border-radius: 50%; }
+        input:checked + .slider { background-color: #bdc3c7; }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .lang-btn { background: none; border: 1px solid var(--text-main); color: var(--text-main); padding: 4px 12px; border-radius: 20px; cursor: pointer; font-size: 10px; text-transform: uppercase; }
+
+        /* --- محتوى لوحة التحكم --- */
+        .dashboard-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .stat-box { background: var(--glass); border: 1px solid var(--card-border); padding: 30px; border-radius: 15px; text-align: center; transition: 0.3s; }
+        .stat-box:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .stat-box i { font-size: 24px; color: var(--accent); margin-bottom: 15px; }
+        .stat-box h3 { font-size: 2.5rem; font-weight: 200; margin-bottom: 5px; }
+        .stat-box p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; }
+
+        .table-wrapper { background: var(--glass); border: 1px solid var(--card-border); border-radius: 15px; overflow: hidden; padding: 20px; }
+        .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 0 10px; }
+        .table-header h2 { font-family: 'Cinzel', serif; font-size: 1.2rem; letter-spacing: 3px; font-weight: 400; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 15px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); border-bottom: 1px solid var(--card-border); }
+        [lang="ar"] th { text-align: right; }
+        td { padding: 20px 15px; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
+        
+        .status-pill { padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(46, 204, 113, 0.1); color: var(--accent); border: 1px solid rgba(46, 204, 113, 0.2); }
+
+        .logout-btn { color: #ff4757 !important; border: 1px solid #ff4757 !important; padding: 5px 15px !important; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="admin-logo" id="admin-title">BLOOM CONTROL</div>
+        <nav class="admin-nav">
+            <a href="#" id="nav-orders" data-en="Orders" data-ar="الطلبات">Orders</a>
+            <a href="#" id="nav-inventory" data-en="Inventory" data-ar="المخزن">Inventory</a>
+            <a href="#" id="nav-users" data-en="Users" data-ar="المستخدمين">Users</a>
+            <a href="firstpage.html" class="logout-btn" data-en="Logout" data-ar="خروج">Logout</a>
+        </nav>
+        <div class="controls">
+            <label class="theme-switch">
+                <input type="checkbox" id="checkbox" onclick="toggleMode()" />
+                <div class="slider"></div>
+            </label>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">AR</button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <i class="fas fa-shopping-bag"></i>
+                <h3 id="stat-count">0</h3>
+                <p data-en="Total Orders" data-ar="إجمالي الطلبات">Total Orders</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-chart-line"></i>
+                <h3 id="stat-revenue">0.00 JD</h3>
+                <p data-en="Total Revenue" data-ar="إجمالي الأرباح">Total Revenue</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-user-shield"></i>
+                <h3 id="stat-visitors">1</h3>
+                <p data-en="Active Admins" data-ar="المدراء النشطين">Active Admins</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="table-header">
+                <h2 data-en="Recent Transactions" data-ar="أحدث العمليات">Recent Transactions</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th data-en="Customer" data-ar="الزبون">Customer</th>
+                        <th data-en="Items" data-ar="المنتجات">Items</th>
+                        <th data-en="Total" data-ar="المجموع">Total</th>
+                        <th data-en="Status" data-ar="الحالة">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders-list">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('bloomLang') || 'en';
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'en') ? 'ar' : 'en';
+            localStorage.setItem('bloomLang', currentLang);
+            applyLanguage(currentLang);
+        }
+
+        function applyLanguage(lang) {
+            document.getElementById('html-tag').setAttribute('lang', lang);
+            document.getElementById('langSwitcher').innerText = (lang === 'en') ? 'AR' : 'EN';
+            document.getElementById('admin-title').innerText = (lang === 'en') ? 'BLOOM CONTROL' : 'لوحة تحكم شغف';
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${lang}`);
+            });
+            renderAdminData();
+        }
+
+        function renderAdminData() {
+            const cart = JSON.parse(localStorage.getItem('bloomCart')) || [];
+            const list = document.getElementById('admin-orders-list');
+            let totalRevenue = 0;
+
+            if (cart.length > 0) {
+                document.getElementById('stat-count').innerText = "1";
+                list.innerHTML = '';
+                
+                let itemsNames = cart.map(item => item.id.toUpperCase()).join(', ');
+                let orderTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 2;
+                totalRevenue = orderTotal;
+
+                list.innerHTML = `
+                    <tr>
+                        <td>${localStorage.getItem('currentUserName') || 'Guest Customer'}</td>
+                        <td style="opacity:0.7">${itemsNames}</td>
+                        <td style="font-weight:700">${orderTotal.toFixed(2)} JD</td>
+                        <td><span class="status-pill">${currentLang === 'en' ? 'Processing' : 'قيد التنفيذ'}</span></td>
+                    </tr>
+                `;
+                document.getElementById('stat-revenue').innerText = totalRevenue.toFixed(2) + " JD";
+            } else {
+                list.innerHTML = `<tr><td colspan="4" style="text-align:center; opacity:0.5; padding:40px;">${currentLang === 'en' ? 'No orders found' : 'لا يوجد طلبات حالياً'}</td></tr>`;
+            }
+        }
+
+        function toggleMode() {
+            const isLight = document.getElementById('checkbox').checked;
+            document.body.classList.toggle('light-mode', isLight);
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('theme') === 'light') {
+                document.getElementById('checkbox').checked = true;
+                document.body.classList.add('light-mode');
+            }
+            applyLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>

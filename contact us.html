@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Store | Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Cairo:wght@200;300;400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="chatbot.css">
+    
+    <style>
+        :root {
+            --bg-body: #020202; --text-main: #ffffff; --accent: #2ecc71; 
+            --glass: rgba(255, 255, 255, 0.05); --input-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1); --header-h: 85px;
+        }
+
+        body.light-mode {
+            --bg-body: #f4f7f5; --text-main: #000000; 
+            --glass: rgba(0, 0, 0, 0.03); --input-bg: rgba(0, 0, 0, 0.05);
+            --card-border: rgba(0, 0, 0, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { opacity: 0; transition: opacity 0.4s ease, background 0.6s; background-color: var(--bg-body); font-family: 'Cormorant Garamond', serif; overflow-x: hidden; color: var(--text-main); line-height: 1.6; }
+        body.loaded { opacity: 1; }
+
+        /* --- Header: الدستور الموحد الصارم --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: var(--header-h); padding: 0 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .logo { font-family: 'Great Vibes', cursive !important; font-size: 42px !important; color: var(--text-main); text-decoration: none; transition: 0.4s; }
+        .logo:hover { text-shadow: 0 0 15px var(--accent); color: var(--accent); }
+        
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        
+        nav ul li a { 
+            text-decoration: none; color: var(--text-main); 
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 14px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; 
+            transition: 0.3s; position: relative; padding: 5px 0; 
+        }
+        nav ul li a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px; background: var(--accent); transition: 0.3s; transform: translateX(-50%); }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent); }
+
+        [lang="ar"] { direction: rtl; }
+        [lang="ar"] header { font-family: 'Cairo', sans-serif !important; }
+        [lang="ar"] .logo { font-family: 'Cairo', sans-serif !important; font-weight: 200 !important; font-size: 34px !important; }
+        [lang="ar"] nav ul li a { font-family: 'Cairo', sans-serif !important; font-size: 17px !important; font-weight: 300 !important; letter-spacing: 0; }
+
+        .profile-link { color: var(--text-main); font-size: 20px; transition: 0.3s; opacity: 0.8; text-decoration: none; }
+        .lang-btn { background: none; border: 1px solid var(--card-border); color: var(--text-main); padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 10px; text-transform: uppercase; transition: 0.3s; opacity: 0.8; }
+        .theme-switch { display: inline-block; height: 22px; position: relative; width: 48px; margin-left: 10px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #1a3a2e; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; border: 1px solid var(--card-border); }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 14px; left: 4px; position: absolute; transition: .4s; width: 14px; border-radius: 50%; z-index: 5; }
+        input:checked + .slider { background-color: #bdc3c7; } 
+        input:checked + .slider:before { transform: translateX(25px); }
+        .slider i { position: absolute; top: 5px; font-size: 10px; z-index: 1; }
+        .fa-moon { left: 8px; color: #fff; } .fa-sun { right: 8px; color: #1a1a1a; opacity: 0; }
+        input:checked + .slider .fa-sun { opacity: 1; }
+
+        /* --- تحسين المحتوى العربي --- */
+        [lang="ar"] .main-h1 { font-family: 'Cairo', sans-serif !important; font-weight: 900 !important; font-size: 42px; letter-spacing: 0; }
+        [lang="ar"] .info-item h3 { font-family: 'Cairo', sans-serif !important; font-weight: 700 !important; font-size: 19px; color: var(--accent); }
+        [lang="ar"] .info-item p { font-family: 'Cairo', sans-serif !important; font-weight: 400 !important; font-size: 16px; opacity: 1; line-height: 1.8; }
+        [lang="ar"] .form-group label { font-family: 'Cairo', sans-serif !important; font-weight: 600 !important; font-size: 14px; }
+        [lang="ar"] .btn-send { font-family: 'Cairo', sans-serif !important; font-weight: 700 !important; font-size: 17px; letter-spacing: 0; }
+
+        .contact-wrapper { padding: 150px 80px 50px; max-width: 1200px; margin: 0 auto; }
+        .main-h1 { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 400; margin-bottom: 60px; text-align: center; letter-spacing: 10px; text-transform: uppercase; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+        .info-side { display: flex; flex-direction: column; gap: 40px; }
+        .info-item h3 { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 4px; color: var(--accent); margin-bottom: 15px; text-transform: uppercase; }
+        .info-item p { font-size: 15px; font-weight: 400; opacity: 0.8; letter-spacing: 1px; }
+
+        .map-container { position: relative; width: 100%; height: 280px; margin-top: 15px; border: 1px solid var(--card-border); overflow: hidden; border-radius: 8px; }
+        .map-container iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(0.9); transition: 0.6s; }
+        body.light-mode .map-container iframe { filter: grayscale(0.2) invert(0); }
+        .map-container:hover iframe { filter: grayscale(0) invert(0); }
+
+        .contact-form { background: var(--glass); padding: 40px; border: 1px solid var(--card-border); backdrop-filter: blur(10px); border-radius: 8px; }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600; opacity: 0.8; }
+        .form-group input, .form-group textarea { width: 100%; padding: 15px; background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-main); font-family: inherit; font-size: 14px; outline: none; transition: 0.4s; border-radius: 4px; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+
+        .btn-send { width: 100%; padding: 18px; background: var(--text-main); border: 1px solid var(--text-main); color: var(--bg-body); text-transform: uppercase; letter-spacing: 5px; cursor: pointer; transition: 0.5s; font-size: 12px; font-weight: 700; border-radius: 4px; }
+        .btn-send:hover { background: transparent; color: var(--text-main); }
+
+        @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 50px; } .contact-wrapper { padding: 120px 30px 40px; } }
+    </style>
+</head>
+<body>
+    <script>
+        (function preLoad() { if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); } })();
+    </script>
+
+    <header>
+        <a href="index.html" class="logo" id="site-logo">Bloom Store</a>
+        <div class="nav-right">
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="firstpage.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="shop.html" data-en="Shop" data-ar="المتجر">Shop</a></li>
+                    <li><a href="wishlist.html" data-en="Wishlist" data-ar="المفضلة">Wishlist</a></li>
+                    <li><a href="cart.html" data-en="Cart" data-ar="السلة">Cart</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right" style="gap: 20px;">
+                <a href="profile.html" class="profile-link" id="profile-icon"><i class="fas fa-user"></i></a>
+                <label class="theme-switch">
+                    <input type="checkbox" id="checkbox" onclick="toggleMode()" />
+                    <div class="slider"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></div>
+                </label>
+                <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">AR</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="contact-wrapper">
+        <h1 class="main-h1" id="page-title">Contact Us</h1>
+        <div class="contact-grid">
+            <div class="info-side">
+                <div class="info-item">
+                    <h3 data-en="Our Shop" data-ar="متجرنا">Our Shop</h3>
+                    <p data-en="Bloom Store Flagship<br>Hekmat Al-Masri St, Um Uthaina<br>Amman, Jordan" 
+                       data-ar="متجر شغف الرئيسي<br>شارع حكمت المصري، أم أذينة<br>عمان، الأردن">
+                        Bloom Store Flagship<br>Hekmat Al-Masri St, Um Uthaina<br>Amman, Jordan
+                    </p>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.871842845662!2d35.8676!3d31.9644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDU3JzUxLjgiTiAzNcKwNTInMDMuNCJF!5e0!3m2!1sen!2sjo!4v1620000000000!5m2!1sen!2sjo" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <h3 data-en="Inquiries" data-ar="الاستفسارات">Inquiries</h3>
+                    <p data-en="Phone: +962 7 9000 0000<br>Email: concierge@bloomstore.com"
+                       data-ar="الهاتف: 0000 000 7 962+<br>الإيميل: concierge@bloomstore.com">
+                        Phone: +962 7 9000 0000<br>Email: concierge@bloomstore.com
+                    </p>
+                </div>
+                <div class="info-item">
+                    <h3 data-en="Hours" data-ar="ساعات العمل">Hours</h3>
+                    <p data-en="Mon — Sat: 10:00 - 22:00<br>Sun: 12:00 - 20:00"
+                       data-ar="الإثنين — السبت: 10:00 - 22:00<br>الأحد: 12:00 - 20:00">
+                        Mon — Sat: 10:00 - 22:00<br>Sun: 12:00 - 20:00
+                    </p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="handleForm(event)">
+                    <div class="form-group"><label data-en="Full Name" data-ar="الاسم الكامل">Full Name</label><input type="text" id="name-input" required></div>
+                    <div class="form-group"><label data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label><input type="email" id="email-input" required></div>
+                    <div class="form-group"><label data-en="Message" data-ar="الرسالة">Message</label><textarea id="message-input" rows="4" required></textarea></div>
+                    <button type="submit" class="btn-send" id="submit-btn" data-en="Send Message" data-ar="إرسال الرسالة">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('bloomLang') || 'en';
+        function applyLanguage(lang) {
+            document.getElementById('html-tag').setAttribute('lang', lang);
+            document.getElementById('langSwitcher').innerText = (lang === 'en') ? 'AR' : 'EN';
+            document.getElementById('site-logo').innerText = (lang === 'en') ? 'Bloom Store' : 'شغف';
+            document.getElementById('page-title').innerText = (lang === 'en') ? 'Contact Us' : 'اتصل بنا';
+            document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.getAttribute(`data-${lang}`); });
+            
+            const nameInp = document.getElementById('name-input');
+            const emailInp = document.getElementById('email-input');
+            const msgInp = document.getElementById('message-input');
+            if(lang === 'ar') {
+                nameInp.placeholder = "اسمك الكامل"; emailInp.placeholder = "البريد الإلكتروني"; msgInp.placeholder = "كيف يمكننا مساعدتك؟";
+            } else {
+                nameInp.placeholder = "Your Name"; emailInp.placeholder = "email@address.com"; msgInp.placeholder = "How can we assist you?";
+            }
+            document.body.classList.add('loaded');
+        }
+        function toggleLanguage() { currentLang = (currentLang === 'en') ? 'ar' : 'en'; localStorage.setItem('bloomLang', currentLang); applyLanguage(currentLang); }
+        function toggleMode() {
+            const body = document.body;
+            if (document.getElementById('checkbox').checked) { body.classList.add('light-mode'); localStorage.setItem('theme', 'light'); }
+            else { body.classList.remove('light-mode'); localStorage.setItem('theme', 'dark'); }
+        }
+        function handleForm(e) { e.preventDefault(); alert(currentLang === 'en' ? 'Message sent!' : 'تم الإرسال!'); e.target.reset(); }
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem('theme') === 'light') document.getElementById('checkbox').checked = true;
+            applyLanguage(currentLang);
+        });
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

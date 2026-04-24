@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Store | Create Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Cairo:wght@200;300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #01120f; --text-main: #ffffff; --accent: #2ecc71; 
+            --glass: rgba(255, 255, 255, 0.05); --card-border: rgba(255, 255, 255, 0.1);
+            --emerald-glow: rgba(46, 204, 113, 0.4); --header-h: 85px;
+            --input-text: #ffffff;
+        }
+        
+        body.light-mode {
+            --bg-body: #f8f9fa; --text-main: #1a1a1a; 
+            --glass: rgba(0, 0, 0, 0.03); --card-border: rgba(0, 0, 0, 0.12);
+            --emerald-glow: rgba(46, 204, 113, 0.2);
+            --input-text: #1a1a1a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html { height: 100%; width: 100%; overflow: hidden; background-color: var(--bg-body); color: var(--text-main); font-family: 'Cormorant Garamond', serif; transition: 0.5s; }
+        body { opacity: 0; transition: opacity 0.4s ease, background 0.6s; display: flex; flex-direction: column; }
+        body.loaded { opacity: 1; }
+
+        /* --- Header: الدستور الموحد المعتمد --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: var(--header-h); padding: 0 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo { 
+            font-family: 'Great Vibes', cursive !important; 
+            font-size: 42px !important; color: var(--text-main); 
+            text-decoration: none; transition: 0.4s;
+        }
+        .logo:hover { text-shadow: 0 0 15px var(--accent); color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        
+        nav ul li a { 
+            text-decoration: none; color: var(--text-main); 
+            font-size: 14px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; 
+            transition: 0.3s; position: relative; padding: 5px 0;
+        }
+        nav ul li a::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+            background: var(--accent); transition: 0.3s; transform: translateX(-50%);
+        }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* العربي حسب الدستور */
+        [lang="ar"] { direction: rtl; font-family: 'Cairo', sans-serif; }
+        [lang="ar"] header { font-family: 'Cairo', sans-serif !important; }
+        [lang="ar"] .logo { font-family: 'Cairo', sans-serif !important; font-weight: 200 !important; font-size: 34px !important; }
+        [lang="ar"] nav ul li a { font-family: 'Cairo', sans-serif !important; font-size: 17px !important; font-weight: 300 !important; letter-spacing: 0; }
+
+        .lang-btn { background: none; border: 1px solid var(--card-border); color: var(--text-main); padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 10px; text-transform: uppercase; transition: 0.3s; opacity: 0.8; }
+        .theme-switch { display: inline-block; height: 22px; position: relative; width: 48px; margin-left: 5px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #1a3a2e; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; border: 1px solid var(--card-border); }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 14px; left: 4px; position: absolute; transition: .4s; width: 14px; border-radius: 50%; z-index: 5; }
+        input:checked + .slider { background-color: #bdc3c7; } 
+        input:checked + .slider:before { transform: translateX(25px); }
+        .slider i { position: absolute; top: 5px; font-size: 10px; z-index: 1; }
+        .fa-moon { left: 8px; color: #fff; } .fa-sun { right: 8px; color: #1a1a1a; opacity: 0; }
+        input:checked + .slider .fa-sun { opacity: 1; }
+
+        /* --- Wrapper & sides (نفس ثيم الـ Login بالضبط) --- */
+        .wrapper { flex: 1; display: flex; width: 100%; margin-top: var(--header-h); background: radial-gradient(circle at left, rgba(46, 204, 113, 0.05) 0%, transparent 60%); }
+        .left-side { flex: 1; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--card-border); }
+        .right-side { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; }
+
+        .flower-zone { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .flower-container { position: relative; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; }
+        .petal { position: absolute; width: 30px; height: 40px; background: linear-gradient(to top, var(--accent), #fff); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform-origin: bottom center; bottom: 50%; opacity: 0; animation: bloom-fixed 5s ease-in-out infinite; }
+        .p1 { --rot: 0deg; } .p2 { --rot: 72deg; } .p3 { --rot: 144deg; } .p4 { --rot: 216deg; } .p5 { --rot: 288deg; }
+        @keyframes bloom-fixed { 0%, 100% { transform: rotate(var(--rot)) scale(0.1); opacity: 0; } 50% { transform: rotate(var(--rot)) scale(1); opacity: 0.95; filter: drop-shadow(0 0 15px var(--emerald-glow)); } }
+        .center-dot { position: absolute; width: 10px; height: 10px; background: #ffd700; border-radius: 50%; z-index: 10; box-shadow: 0 0 15px #ffd700; }
+        .slogan { font-size: 20px; color: var(--accent); font-style: italic; letter-spacing: 2px; }
+
+        .login-content { 
+            width: 320px !important; max-width: 320px !important; 
+            text-align: center; background: var(--glass); backdrop-filter: blur(25px);
+            padding: 25px; border-radius: 20px; border: 1px solid var(--card-border);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3); position: relative; margin: 0 auto;
+        }
+
+        h2 { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 4px; margin-bottom: 20px; color: var(--accent); text-transform: uppercase; }
+        .input-group { margin-bottom: 12px; text-align: left; }
+        [lang="ar"] .input-group { text-align: right; }
+        .input-group label { display: block; font-size: 9px; margin-bottom: 6px; opacity: 0.8; text-transform: uppercase; font-weight: 700; }
+        .input-group input { width: 100%; padding: 10px 12px; background: rgba(128, 128, 128, 0.05); border: 1px solid var(--card-border); border-radius: 8px; color: var(--input-text); font-size: 13px; outline: none; transition: 0.3s; }
+        .input-group input:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--emerald-glow); }
+
+        .signup-btn { width: 100%; padding: 12px; background: linear-gradient(45deg, #27ae60, #2ecc71); color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 11px; text-transform: uppercase; cursor: pointer; margin-top: 10px; letter-spacing: 2px; transition: 0.3s; }
+        .signup-btn:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3); }
+
+        .footer-account { margin-top: 20px; font-size: 11px; opacity: 0.8; }
+        .footer-account a { color: var(--accent); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--accent); transition: 0.3s; }
+
+        @media (max-width: 850px) { .left-side { display: none; } header { padding: 0 20px; } }
+    </style>
+</head>
+<body>
+    <script>
+        (function preLoad() { if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); } })();
+    </script>
+
+    <header>
+        <a href="index.html" class="logo" id="site-logo">Bloom Store</a>
+        <div class="nav-right">
+            <nav>
+                <ul>
+                    <li><a href="firstpage.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="shop.html" data-en="Shop" data-ar="المتجر">Shop</a></li>
+                    <li><a href="cart.html" data-en="Cart" data-ar="السلة">Cart</a></li>
+                </ul>
+            </nav>
+            <label class="theme-switch">
+                <input type="checkbox" id="checkbox" onclick="toggleMode()" />
+                <div class="slider"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></div>
+            </label>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">AR</button>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="left-side">
+            <div class="flower-zone">
+                <div class="flower-container">
+                    <div class="petal p1"></div><div class="petal p2" style="animation-delay: 0.2s;"></div><div class="petal p3" style="animation-delay: 0.4s;"></div><div class="petal p4" style="animation-delay: 0.6s;"></div><div class="petal p5" style="animation-delay: 0.8s;"></div>
+                    <div class="center-dot"></div>
+                </div>
+                <div class="slogan" id="left-slogan">start your journey</div>
+            </div>
+        </div>
+
+        <div class="right-side">
+            <div class="login-content">
+                <h2 id="page-title">Register</h2>
+                <form onsubmit="handleSignup(event)"> 
+                    <div class="input-group">
+                        <label id="label-name">Full Name</label>
+                        <input type="text" id="regName" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label id="label-email">Email Address</label>
+                        <input type="email" id="regEmail" placeholder="name@domain.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label id="label-pass">Password</label>
+                        <input type="password" id="regPass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="signup-btn" id="btn-text">Register</button>
+                </form>
+                <p class="footer-account" id="footer-text">
+                    Already have an account? <a href="login.html" id="link-text">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('bloomLang') || 'en';
+
+        function applyLanguage(lang) {
+            document.getElementById('html-tag').setAttribute('lang', lang);
+            document.getElementById('langSwitcher').innerText = (lang === 'en') ? 'AR' : 'EN';
+            document.getElementById('site-logo').innerText = (lang === 'en') ? 'Bloom Store' : 'شغف';
+            document.querySelectorAll('[data-en]').forEach(el => { el.innerText = el.getAttribute(`data-${lang}`); });
+
+            const trans = {
+                en: { slogan: "start your journey", title: "Register", name: "Full Name", email: "Email Address", pass: "Password", btn: "Register", foot: "Already have an account? ", link: "Sign In", p1: "Your Name", p2: "name@domain.com" },
+                ar: { slogan: "ابدأ رحلتك معنا", title: "إنشاء حساب", name: "الاسم الكامل", email: "البريد الإلكتروني", pass: "كلمة المرور", btn: "تسجيل", foot: "لديك حساب بالفعل؟ ", link: "سجل دخول", p1: "اسمك الكريم", p2: "البريد الإلكتروني" }
+            };
+
+            const l = trans[lang];
+            document.getElementById('left-slogan').innerText = l.slogan;
+            document.getElementById('page-title').innerText = l.title;
+            document.getElementById('label-name').innerText = l.name;
+            document.getElementById('label-email').innerText = l.email;
+            document.getElementById('label-pass').innerText = l.pass;
+            document.getElementById('btn-text').innerText = l.btn;
+            document.getElementById('footer-text').innerHTML = l.foot + `<a href="login.html">${l.link}</a>`;
+            document.getElementById('regName').placeholder = l.p1;
+            document.getElementById('regEmail').placeholder = l.p2;
+
+            document.body.classList.add('loaded');
+        }
+
+        function toggleLanguage() { currentLang = (currentLang === 'en') ? 'ar' : 'en'; localStorage.setItem('bloomLang', currentLang); applyLanguage(currentLang); }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            if (name && email) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', email);
+                localStorage.setItem('currentUserName', name);
+                window.location.href = "profile.html";
+            }
+        }
+
+        function toggleMode() {
+            const body = document.body;
+            const checkbox = document.getElementById('checkbox');
+            if (checkbox.checked) { body.classList.add('light-mode'); localStorage.setItem('theme', 'light'); }
+            else { body.classList.remove('light-mode'); localStorage.setItem('theme', 'dark'); }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem('theme') === 'light') { document.getElementById('checkbox').checked = true; }
+            applyLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Store | My Wishlist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Cairo:wght@200;300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="chatbot.css">
+    
+    <style>
+        :root { 
+            --bg-body: #020202; --text-main: #ffffff; --accent: #2ecc71; 
+            --glass: rgba(255, 255, 255, 0.05); --card-border: rgba(255, 255, 255, 0.1); 
+            --header-h: 85px;
+        }
+        body.light-mode { 
+            --bg-body: #f4f7f5; --text-main: #1a1a1a; 
+            --glass: rgba(0, 0, 0, 0.03); --card-border: rgba(0, 0, 0, 0.12); 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { opacity: 0; transition: opacity 0.4s ease, background 0.6s; background: var(--bg-body); color: var(--text-main); font-family: 'Cormorant Garamond', serif; overflow-x: hidden; min-height: 100vh; }
+        body.loaded { opacity: 1; }
+
+        /* --- Header: دستور الهيدر الموحد المعتمد --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: var(--header-h); padding: 0 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo { 
+            font-family: 'Great Vibes', cursive !important; 
+            font-size: 42px !important; 
+            color: var(--text-main); 
+            text-decoration: none; 
+            transition: 0.4s;
+        }
+        .logo:hover { text-shadow: 0 0 15px var(--accent); color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        
+        nav ul li a { 
+            text-decoration: none; color: var(--text-main); 
+            font-size: 14px; 
+            text-transform: uppercase; letter-spacing: 2px; font-weight: 700; 
+            transition: 0.3s; position: relative; padding: 5px 0;
+        }
+        nav ul li a::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+            background: var(--accent); transition: 0.3s; transform: translateX(-50%);
+        }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* العربي حسب الدستور (شغف Cairo 200) */
+        [lang="ar"] { direction: rtl; font-family: 'Cairo', sans-serif; }
+        [lang="ar"] header { font-family: 'Cairo', sans-serif !important; }
+        [lang="ar"] .logo { font-family: 'Cairo', sans-serif !important; font-weight: 200 !important; font-size: 34px !important; }
+        [lang="ar"] nav ul li a { font-family: 'Cairo', sans-serif !important; font-size: 17px !important; font-weight: 300 !important; letter-spacing: 0; }
+        [lang="ar"] .lang-btn { font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 400; }
+
+        /* أدوات الهيدر */
+        .profile-link { color: var(--text-main); font-size: 20px; transition: 0.3s; opacity: 0.8; text-decoration: none; }
+        .profile-link:hover { color: var(--accent); opacity: 1; }
+
+        .lang-btn { background: none; border: 1px solid var(--card-border); color: var(--text-main); padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; opacity: 0.8; }
+        .theme-switch { display: inline-block; height: 22px; position: relative; width: 48px; margin-left: 10px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #1a3a2e; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; border: 1px solid var(--card-border); }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 14px; left: 4px; position: absolute; transition: .4s; width: 14px; border-radius: 50%; z-index: 5; }
+        input:checked + .slider { background-color: #bdc3c7; } 
+        input:checked + .slider:before { transform: translateX(25px); }
+        .slider i { position: absolute; top: 5px; font-size: 10px; z-index: 1; }
+        .fa-moon { left: 8px; color: #fff; } .fa-sun { right: 8px; color: #1a1a1a; opacity: 0; }
+        input:checked + .slider .fa-sun { opacity: 1; }
+
+        /* --- باقي محتوى الصفحة (ممنوع اللمس) --- */
+        .wishlist-wrapper { padding: 120px 60px 40px; max-width: 1200px; margin: 0 auto; }
+        .page-title { font-family: 'Cinzel', serif; text-align: center; letter-spacing: 10px; margin-bottom: 10px; font-size: 1.8rem; text-transform: uppercase; }
+        .separator { width: 40px; height: 1px; background: var(--accent); margin: 0 auto 25px; box-shadow: 0 0 10px var(--accent); }
+        .wishlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .empty-wishlist { text-align: center; padding: 60px 0; grid-column: 1 / -1; }
+        .empty-wishlist i { font-size: 3.5rem; margin-bottom: 20px; opacity: 0.3; color: var(--accent); } 
+        .empty-wishlist p { letter-spacing: 2px; opacity: 0.6; margin-bottom: 25px; font-size: 1.1rem; }
+        .wishlist-card { background: var(--glass); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; transition: 0.5s; backdrop-filter: blur(10px); }
+        .wishlist-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .img-box { width: 100%; height: 260px; overflow: hidden; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: 0.8s; }
+        .card-content { padding: 25px; text-align: center; }
+        .flower-name { font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 8px; }
+        .flower-price { font-weight: 700; margin-bottom: 20px; font-size: 1.2rem; font-family: 'Montserrat', sans-serif; color: var(--accent); }
+        .actions { display: flex; gap: 10px; }
+        .btn-add { flex: 3; padding: 14px; background: var(--text-main); color: var(--bg-body); border: none; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        .btn-add:hover { background: var(--accent); color: #000; }
+        .btn-remove { flex: 1; padding: 14px; background: rgba(231, 76, 60, 0.1); color: #e74c3c; border: 1px solid rgba(231, 76, 60, 0.2); border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .btn-remove:hover { background: #e74c3c; color: #fff; }
+    </style>
+</head>
+<body>
+    <script>
+        (function preLoad() {
+            if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); }
+        })();
+    </script>
+
+    <header>
+        <a href="index.html" class="logo" id="site-logo">Bloom Store</a>
+        <div class="nav-right">
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="firstpage.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="shop.html" data-en="Shop" data-ar="المتجر">Shop</a></li>
+                    <li><a href="wishlist.html" data-en="Wishlist" data-ar="المفضلة">Wishlist</a></li>
+                    <li><a href="cart.html" data-en="Cart" data-ar="السلة">Cart</a></li>
+                </ul>
+            </nav>
+            
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="profile.html" class="profile-link" id="profile-icon"><i class="fas fa-user"></i></a>
+                <label class="theme-switch">
+                    <input type="checkbox" id="checkbox" onclick="toggleMode()" />
+                    <div class="slider"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></div>
+                </label>
+                <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">AR</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="wishlist-wrapper">
+        <h1 class="page-title" id="page-title">My Wishlist</h1>
+        <div class="separator"></div>
+        <div id="wishlistDisplay" class="wishlist-grid"></div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('bloomLang') || 'en';
+
+        const flowerNamesDict = { 
+            'rose': {en:'ROSE', ar:'جوري'}, 
+            'tulip': {en:'TULIP', ar:'توليب'},
+            'lily': {en:'LILY', ar:'زنبق'},
+            'orchid': {en:'ORCHID', ar:'أوركيد'},
+            'gerbera': {en:'GERBERA', ar:'جيربيرا'},
+            'peony': {en:'PEONY', ar:'بيوني'},
+            'hydrangea': {en:'HYDRANGEA', ar:'هيدرانجيا'},
+            'carnation': {en:'CARNATION', ar:'قرنفل'},
+            'daisy': {en:'DAISY', ar:'أقحوان'},
+            'chrysanthemum': {en:'CHRYSANTHEMUM', ar:'داوودي'},
+            'wild': {en:'WILD FLORA', ar:'زهور برية'},
+            'unique': {en:'UNIQUE', ar:'نادر'}
+        };
+
+        function applyLanguage(lang) {
+            document.getElementById('html-tag').setAttribute('lang', lang);
+            document.getElementById('langSwitcher').innerText = (lang === 'en') ? 'AR' : 'EN';
+            document.getElementById('site-logo').innerText = (lang === 'en') ? 'Bloom Store' : 'شغف';
+            document.getElementById('page-title').innerText = (lang === 'en') ? 'My Wishlist' : 'قائمة الأمنيات';
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${lang}`);
+            });
+
+            displayWishlist();
+            document.body.classList.add('loaded');
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'en') ? 'ar' : 'en';
+            localStorage.setItem('bloomLang', currentLang);
+            applyLanguage(currentLang);
+        }
+
+        function displayWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('bloomWishlist')) || [];
+            const container = document.getElementById('wishlistDisplay');
+
+            if (wishlist.length === 0) {
+                const emptyMsg = (currentLang === 'en' ? 'Your wishlist is currently empty.' : 'قائمة أمنياتك فارغة حالياً.');
+                const shopBtn = (currentLang === 'en' ? 'GO SHOPPING' : 'اذهب للتسوق');
+                container.innerHTML = `
+                    <div class="empty-wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                        <p>${emptyMsg}</p>
+                        <a href="shop.html" style="color:var(--accent); text-decoration:none; font-weight:700; border-bottom:1px solid var(--accent); padding-bottom:2px; font-size:0.9rem;">${shopBtn}</a>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            wishlist.forEach((item, index) => {
+                const addBtnText = (currentLang === 'en' ? 'Move to Cart' : 'نقل إلى السلة');
+                const translatedName = flowerNamesDict[item.id] ? flowerNamesDict[item.id][currentLang] : item.name;
+                
+                container.innerHTML += `
+                    <div class="wishlist-card">
+                        <div class="img-box"><img src="${item.img}" alt="${translatedName}"></div>
+                        <div class="card-content">
+                            <h3 class="flower-name">${translatedName}</h3>
+                            <p class="flower-price">${item.price.toFixed(2)} JD</p>
+                            <div class="actions">
+                                <button class="btn-add" onclick="moveToCart(${index})">${addBtnText}</button>
+                                <button class="btn-remove" onclick="removeFromWishlist('${item.id}')"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function removeFromWishlist(id) {
+            let wishlist = JSON.parse(localStorage.getItem('bloomWishlist')) || [];
+            wishlist = wishlist.filter(item => item.id !== id);
+            localStorage.setItem('bloomWishlist', JSON.stringify(wishlist));
+            displayWishlist();
+        }
+
+        function moveToCart(index) {
+            let wishlist = JSON.parse(localStorage.getItem('bloomWishlist'));
+            let cart = JSON.parse(localStorage.getItem('bloomCart')) || [];
+            let item = wishlist[index];
+            item.quantity = 1;
+            cart.push(item);
+            localStorage.setItem('bloomCart', JSON.stringify(cart));
+            
+            const idToRemove = item.id;
+            let updatedWishlist = wishlist.filter(i => i.id !== idToRemove);
+            localStorage.setItem('bloomWishlist', JSON.stringify(updatedWishlist));
+            
+            window.location.href = 'cart.html';
+        }
+
+        function toggleMode() {
+            const body = document.body;
+            const checkbox = document.getElementById('checkbox');
+            if (checkbox.checked) {
+                body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem('theme') === 'light') { 
+                document.getElementById('checkbox').checked = true;
+                document.body.classList.add('light-mode');
+            }
+            applyLanguage(currentLang);
+        });
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

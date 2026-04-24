@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Store | FAQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&family=Cairo:wght@200;300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="chatbot.css">
+    
+    <style>
+        :root {
+            --bg-body: #020202; --text-main: #ffffff; --accent: #2ecc71; 
+            --glass: rgba(255, 255, 255, 0.02); --card-border: rgba(255, 255, 255, 0.08);
+            --header-h: 85px;
+        }
+        
+        body.light-mode {
+            --bg-body: #f9f9f9; --text-main: #1a1a1a; 
+            --glass: rgba(0, 0, 0, 0.02); --card-border: rgba(0, 0, 0, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--bg-body); color: var(--text-main); 
+            font-family: 'Cormorant Garamond', serif; transition: 0.5s; 
+            min-height: 100vh; opacity: 0;
+        }
+        body.loaded { opacity: 1; }
+        
+        /* --- Header: الدستور الموحد الصارم --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: var(--header-h); padding: 0 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border); z-index: 1000;
+        }
+        .logo { font-family: 'Great Vibes', cursive !important; font-size: 42px !important; color: var(--text-main); text-decoration: none; transition: 0.4s; }
+        .logo:hover { text-shadow: 0 0 15px var(--accent); color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav ul li a { 
+            text-decoration: none; color: var(--text-main); 
+            font-family: 'Cormorant Garamond', serif !important; font-size: 14px; 
+            text-transform: uppercase; letter-spacing: 2px; font-weight: 700; transition: 0.3s; 
+            position: relative; padding: 5px 0;
+        }
+        nav ul li a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px; background: var(--accent); transition: 0.3s; transform: translateX(-50%); }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* العربي حسب الدستور (شغف Cairo 200) */
+        [lang="ar"] { direction: rtl; font-family: 'Cairo', sans-serif; }
+        [lang="ar"] header { font-family: 'Cairo', sans-serif !important; }
+        [lang="ar"] .logo { font-family: 'Cairo', sans-serif !important; font-weight: 200 !important; font-size: 34px !important; }
+        [lang="ar"] nav ul li a { font-family: 'Cairo', sans-serif !important; font-size: 17px !important; font-weight: 300 !important; letter-spacing: 0; }
+
+        /* أدوات الهيدر */
+        .theme-switch { display: inline-block; height: 22px; position: relative; width: 48px; margin-left: 10px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #1a3a2e; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; border: 1px solid var(--card-border); }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 14px; left: 4px; position: absolute; transition: .4s; width: 14px; border-radius: 50%; z-index: 5; }
+        input:checked + .slider { background-color: #bdc3c7; } 
+        input:checked + .slider:before { transform: translateX(25px); }
+        .slider i { position: absolute; top: 5px; font-size: 10px; z-index: 1; }
+        .fa-moon { left: 8px; color: #fff; } .fa-sun { right: 8px; color: #1a1a1a; opacity: 0; }
+        input:checked + .slider .fa-sun { opacity: 1; }
+        .lang-btn { background: none; border: 1px solid var(--card-border); color: var(--text-main); padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 10px; text-transform: uppercase; transition: 0.3s; }
+
+        /* --- تحسين محتوى الأسئلة الشائعة --- */
+        .faq-container { max-width: 850px; margin: 0 auto; padding: 140px 20px 80px; }
+        .header-box { text-align: center; margin-bottom: 70px; }
+        .header-box h1 { font-family: 'Cinzel', serif; font-size: 1.8rem; letter-spacing: 12px; text-transform: uppercase; font-weight: 400; }
+        
+        [lang="ar"] .header-box h1 { font-family: 'Cairo', sans-serif !important; font-weight: 700 !important; letter-spacing: 0; font-size: 2.2rem; }
+
+        .faq-item { background: transparent; border-bottom: 1px solid var(--card-border); overflow: hidden; transition: 0.3s ease; }
+        
+        .faq-question { 
+            padding: 35px 10px; cursor: pointer; display: flex; 
+            justify-content: space-between; align-items: center; 
+            font-weight: 600; font-size: 0.95rem; letter-spacing: 1.5px;
+            text-transform: uppercase; transition: 0.3s;
+        }
+        .faq-question:hover { color: var(--accent); }
+
+        [lang="ar"] .faq-question { font-family: 'Cairo', sans-serif !important; font-weight: 600 !important; letter-spacing: 0; font-size: 1.1rem; }
+
+        .faq-answer { 
+            padding: 0 10px; max-height: 0; overflow: hidden; 
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; 
+            font-size: 1rem; line-height: 1.8; color: var(--accent);
+            font-family: 'Cormorant Garamond', serif; font-weight: 400; font-style: italic;
+        }
+        [lang="ar"] .faq-answer { font-family: 'Cairo', sans-serif !important; font-weight: 400 !important; font-style: normal; font-size: 1rem; color: var(--accent); }
+
+        .faq-item.active .faq-answer { padding: 0 10px 35px; max-height: 400px; opacity: 1; }
+        .toggle-icon { font-size: 0.8rem; opacity: 0.5; transition: 0.4s; }
+        .faq-item.active .toggle-icon { transform: rotate(45deg); color: var(--accent); opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo" id="site-logo">Bloom Store</a>
+        <div class="nav-right">
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="firstpage.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="shop.html" data-en="Shop" data-ar="المتجر">Shop</a></li>
+                    <li><a href="cart.html" data-en="Cart" data-ar="السلة">Cart</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right" style="gap: 20px;">
+                <label class="theme-switch">
+                    <input type="checkbox" id="checkbox" onclick="toggleMode()" />
+                    <div class="slider"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></div>
+                </label>
+                <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">AR</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="faq-container">
+        <div class="header-box">
+            <h1 id="faq-title">Help Center</h1>
+        </div>
+        
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span data-en="How long do the flowers stay fresh?" data-ar="كم تبقى الأزهار نضرة؟">How long do the flowers stay fresh?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </div>
+            <div class="faq-answer" data-en="With proper care, our luxury blooms stay fresh for 7-10 days." data-ar="مع العناية المناسبة، تبقى أزهارنا الفاخرة نضرة لمدة ٧-١٠ أيام.">With proper care, our luxury blooms stay fresh for 7-10 days.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span data-en="Do you offer same-day delivery?" data-ar="هل يتوفر توصيل في نفس اليوم؟">Do you offer same-day delivery?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </div>
+            <div class="faq-answer" data-en="Yes, orders placed before 2:00 PM are delivered the same day." data-ar="نعم، الطلبات التي تتم قبل الساعة ٢ ظهراً يتم توصيلها في نفس اليوم.">Yes, orders placed before 2:00 PM are delivered the same day.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span data-en="What is the Bloom AI Visualizer?" data-ar="ما هو مصور الذكاء الاصطناعي؟">What is the Bloom AI Visualizer?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </div>
+            <div class="faq-answer" data-en="It's our advanced technology that previews your selected flowers together in a virtual bouquet." data-ar="هي تقنيتنا المتقدمة التي تتيح لك معاينة الأزهار المختارة معاً في باقة افتراضية.">It's our advanced technology that previews your selected flowers together in a virtual bouquet.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span data-en="What payment methods do you accept?" data-ar="ما هي طرق الدفع المتاحة؟">What payment methods do you accept?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </div>
+            <div class="faq-answer" data-en="We accept all major Credit Cards and Cash on Delivery for your convenience." data-ar="نقبل جميع البطاقات الائتمانية الرئيسية والدفع نقداً عند الاستلام لضمان راحتكم.">We accept all major Credit Cards and Cash on Delivery for your convenience.</div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('bloomLang') || 'en';
+
+        function toggleFaq(el) {
+            const isActive = el.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+            if(!isActive) el.classList.add('active');
+        }
+
+        function applyLanguage(lang) {
+            document.getElementById('html-tag').setAttribute('lang', lang);
+            document.getElementById('langSwitcher').innerText = (lang === 'en') ? 'AR' : 'EN';
+            document.getElementById('site-logo').innerText = (lang === 'en') ? 'Bloom Store' : 'شغف';
+            document.getElementById('faq-title').innerText = (lang === 'en') ? 'Help Center' : 'مركز المساعدة';
+            document.querySelectorAll('[data-en]').forEach(el => { el.innerText = el.getAttribute(`data-${lang}`); });
+            document.body.classList.add('loaded');
+        }
+
+        function toggleLanguage() { 
+            currentLang = (currentLang === 'en') ? 'ar' : 'en'; 
+            localStorage.setItem('bloomLang', currentLang); 
+            applyLanguage(currentLang); 
+        }
+
+        function toggleMode() {
+            const body = document.body;
+            if (document.getElementById('checkbox').checked) { 
+                body.classList.add('light-mode'); 
+                localStorage.setItem('theme', 'light'); 
+            } else { 
+                body.classList.remove('light-mode'); 
+                localStorage.setItem('theme', 'dark'); 
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem('theme') === 'light') { 
+                document.getElementById('checkbox').checked = true; 
+                document.body.classList.add('light-mode'); 
+            }
+            applyLanguage(currentLang);
+        });
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

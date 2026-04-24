@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Bloom Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@700&family=Cairo:wght@200;300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+
+    <style>
+        :root {
+            --bg-body: #050505; --text-main: #ffffff; --accent: #2ecc71;
+            --glass: rgba(255, 255, 255, 0.05); --card-border: rgba(255, 255, 255, 0.1);
+            --header-h: 85px;
+        }
+
+        body.light-mode {
+            --bg-body: #f8faf9; --text-main: #1a1a1a;
+            --glass: rgba(0, 0, 0, 0.02); --card-border: rgba(0, 0, 0, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--bg-body); color: var(--text-main); 
+            font-family: 'Cormorant Garamond', serif; 
+            transition: background 0.6s ease; overflow-x: hidden; min-height: 100vh;
+            opacity: 0;
+        }
+        body.loaded { opacity: 1; transition: opacity 0.5s ease; }
+
+        /* --- Header: الدستور الموحد الصارم (نسخة الـ Login) --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: var(--header-h); padding: 0 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 2000; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo { 
+            font-family: 'Great Vibes', cursive !important; 
+            font-size: 42px !important; color: var(--text-main); 
+            text-decoration: none; transition: 0.4s;
+        }
+        .logo:hover { text-shadow: 0 0 15px var(--accent); color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        
+        nav ul li a { 
+            text-decoration: none; color: var(--text-main); 
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 14px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; 
+            transition: 0.3s; position: relative; padding: 5px 0;
+        }
+        nav ul li a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px; background: var(--accent); transition: 0.3s; transform: translateX(-50%); }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent); }
+
+        [lang="ar"] { direction: rtl; }
+        [lang="ar"] header { font-family: 'Cairo', sans-serif !important; }
+        [lang="ar"] .logo { font-family: 'Cairo', sans-serif !important; font-weight: 200 !important; font-size: 34px !important; }
+        [lang="ar"] nav ul li a { font-family: 'Cairo', sans-serif !important; font-size: 17px !important; font-weight: 300 !important; letter-spacing: 0; }
+
+        .header-controls { display: flex; align-items: center; gap: 20px; }
+        .lang-btn { background: none; border: 1px solid var(--card-border); color: var(--text-main); padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 10px; text-transform: uppercase; transition: 0.3s; }
+        
+        .theme-switch { display: inline-block; height: 22px; position: relative; width: 48px; margin-left: 10px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #111; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; border: 1px solid var(--card-border); }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 14px; left: 4px; position: absolute; transition: .4s; width: 14px; border-radius: 50%; z-index: 5; }
+        input:checked + .slider { background-color: #bdc3c7; }
+        input:checked + .slider:before { transform: translateX(25px); }
+        .slider i { position: absolute; top: 5px; font-size: 10px; z-index: 1; }
+        .fa-moon { left: 8px; color: #fff; } .fa-sun { right: 8px; color: #111; opacity: 0; }
+        input:checked + .slider .fa-sun { opacity: 1; }
+
+        /* --- محتوى البروفايل الفخم --- */
+        .profile-wrapper { 
+            max-width: 1300px; margin: 140px auto 80px; padding: 0 60px; 
+            display: grid; grid-template-columns: 350px 1fr; gap: 50px; 
+        }
+
+        .user-card { 
+            background: var(--glass); padding: 60px 40px; border-radius: 15px; 
+            border: 1px solid var(--card-border); text-align: center; height: fit-content;
+            backdrop-filter: blur(25px); position: sticky; top: 140px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .user-card i { font-size: 70px; color: var(--accent); margin-bottom: 25px; opacity: 0.8; }
+        .user-card h2 { font-family: 'Cinzel', serif; font-weight: 400; font-size: 26px; letter-spacing: 2px; margin-bottom: 10px; }
+        [lang="ar"] .user-card h2 { font-family: 'Cairo' !important; font-weight: 300 !important; }
+
+        .logout-btn { 
+            background: transparent; border: 1px solid #ff4d4d; color: #ff4d4d; 
+            padding: 14px 40px; cursor: pointer; margin-top: 50px; font-size: 12px; 
+            font-weight: 700; letter-spacing: 3px; text-transform: uppercase; transition: 0.4s;
+            border-radius: 5px;
+        }
+        .logout-btn:hover { background: #ff4d4d; color: white; transform: scale(1.05); }
+
+        .calendar-card { 
+            background: var(--glass); padding: 40px; border-radius: 15px; 
+            border: 1px solid var(--card-border); backdrop-filter: blur(25px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        
+        /* تخصيص التقويم ليكون بريميوم */
+        .fc { --fc-border-color: var(--card-border); }
+        .fc-toolbar-title { color: var(--accent) !important; font-family: 'Cinzel', serif !important; font-weight: 400 !important; }
+        .fc-button { 
+            background: rgba(255,255,255,0.02) !important; border: 1px solid var(--card-border) !important; 
+            color: var(--text-main) !important; text-transform: uppercase !important; font-size: 11px !important;
+            letter-spacing: 1px !important; transition: 0.3s !important;
+        }
+        .fc-button:hover { background: var(--accent) !important; color: black !important; }
+        .fc-day-today { background: rgba(46, 204, 113, 0.05) !important; }
+        .fc-event { border-radius: 3px !important; padding: 2px 5px !important; font-size: 11px !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo" id="site-logo">Bloom Store</a>
+        <div class="nav-right">
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="firstpage.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="shop.html" data-en="Shop" data-ar="المتجر">Shop</a></li>
+                    <li><a href="contact us.html" data-en="Contact" data-ar=" اتصل بنا">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <label class="theme-switch">
+                    <input type="checkbox" id="checkbox" onclick="toggleMode()" />
+                    <div class="slider"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></div>
+                </label>
+                <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">AR</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-wrapper">
+        <aside class="user-card">
+            <i class="fas fa-user-circle"></i>
+            <h2 id="welcome-msg">Welcome</h2>
+            <p style="opacity: 0.4; font-size: 11px; margin-top: 10px; letter-spacing: 2px; text-transform: uppercase;" data-en="Your Curated Space" data-ar="مساحتك الخاصة">Your Curated Space</p>
+            <button class="logout-btn" onclick="logout()" data-en="Sign Out" data-ar="تسجيل الخروج">Sign Out</button>
+        </aside>
+
+        <main class="calendar-card">
+            <div id='calendar'></div>
+        </main>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('bloomLang') || 'en';
+
+        function applyLanguage(lang) {
+            document.getElementById('html-tag').setAttribute('lang', lang);
+            document.getElementById('langSwitcher').innerText = (lang === 'en') ? 'AR' : 'EN';
+            document.getElementById('site-logo').innerText = (lang === 'en') ? 'Bloom Store' : 'شغف';
+            document.getElementById('welcome-msg').innerText = (lang === 'en') ? 'Welcome' : 'أهلاً بك';
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'en') ? 'ar' : 'en';
+            localStorage.setItem('bloomLang', currentLang);
+            location.reload(); 
+        }
+
+        function toggleMode() {
+            const isLight = document.getElementById('checkbox').checked;
+            document.body.classList.toggle('light-mode', isLight);
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            if (localStorage.getItem('theme') === 'light') {
+                document.getElementById('checkbox').checked = true;
+                document.body.classList.add('light-mode');
+            }
+            applyLanguage(currentLang);
+            document.body.classList.add('loaded');
+
+            var calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
+                initialView: 'dayGridMonth',
+                locale: currentLang,
+                headerToolbar: { left: 'prev,next today', center: 'title', right: '' },
+                events: JSON.parse(localStorage.getItem('bloomCalendarEvents') || "[]"),
+                selectable: true,
+                select: function(info) {
+                    var title = prompt(currentLang === 'en' ? 'Event Name:' : 'اسم المناسبة:');
+                    if (title) {
+                        let evs = JSON.parse(localStorage.getItem('bloomCalendarEvents') || "[]");
+                        let newEv = { id: String(Date.now()), title: title, start: info.startStr, backgroundColor: '#2ecc71', borderColor: 'transparent' };
+                        evs.push(newEv);
+                        localStorage.setItem('bloomCalendarEvents', JSON.stringify(evs));
+                        calendar.addEvent(newEv);
+                    }
+                    calendar.unselect();
+                },
+                eventClick: function(info) {
+                    if (confirm(currentLang === 'en' ? 'Delete event?' : 'حذف المناسبة؟')) {
+                        info.event.remove();
+                        let evs = JSON.parse(localStorage.getItem('bloomCalendarEvents') || "[]");
+                        evs = evs.filter(ev => ev.id !== info.event.id);
+                        localStorage.setItem('bloomCalendarEvents', JSON.stringify(evs));
+                    }
+                }
+            });
+            calendar.render();
+        });
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'signup1.html';
+        }
+    </script>
+</body>
+</html>

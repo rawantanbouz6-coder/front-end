@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Store | Your Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600;700;800&family=Cairo:wght@200;300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="chatbot.css">
+
+    <style>
+        :root {
+            --bg-body: #020202; --text-main: #ffffff; --accent: #2ecc71;
+            --glass: rgba(255, 255, 255, 0.05); --card-border: rgba(255, 255, 255, 0.1);
+            --header-h: 85px;
+        }
+
+        /* الثيم الفرايحي (Light Mode) - ألوان مريحة ومشرقة */
+        body.light-mode {
+            --bg-body: #fdfdfd; 
+            --text-main: #1a1a1a;
+            --glass: rgba(255, 255, 255, 0.8); 
+            --card-border: rgba(0, 0, 0, 0.08);
+            --accent: #27ae60;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-body); color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif; transition: background 0.6s ease;
+            min-height: 100vh; display: flex; flex-direction: column; opacity: 0;
+        }
+        body.loaded { opacity: 1; transition: opacity 0.5s ease; }
+
+        /* --- Header: الدستور الموحد الصارم --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: var(--header-h); padding: 0 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo { font-family: 'Great Vibes', cursive !important; font-size: 42px !important; color: var(--text-main); text-decoration: none; transition: 0.4s; }
+        .logo:hover { text-shadow: 0 0 15px var(--accent); color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        
+        nav ul li a { 
+            text-decoration: none; color: var(--text-main); 
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 14px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; 
+            transition: 0.3s; position: relative; padding: 5px 0;
+        }
+        nav ul li a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px; background: var(--accent); transition: 0.3s; transform: translateX(-50%); }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* الهيدر العربي */
+        [lang="ar"] { direction: rtl; }
+        [lang="ar"] header { font-family: 'Cairo', sans-serif !important; }
+        [lang="ar"] .logo { font-family: 'Cairo', sans-serif !important; font-weight: 200 !important; font-size: 34px !important; }
+        [lang="ar"] nav ul li a { font-family: 'Cairo', sans-serif !important; font-size: 17px !important; font-weight: 300 !important; letter-spacing: 0; }
+
+        .profile-link { color: var(--text-main); font-size: 20px; transition: 0.3s; opacity: 0.8; text-decoration: none; }
+        .lang-btn { background: none; border: 1px solid var(--card-border); color: var(--text-main); padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 10px; text-transform: uppercase; transition: 0.3s; }
+        
+        .theme-switch { display: inline-block; height: 22px; position: relative; width: 48px; margin-left: 10px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #1a3a2e; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; border: 1px solid var(--card-border); }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 14px; left: 4px; position: absolute; transition: .4s; width: 14px; border-radius: 50%; z-index: 5; }
+        input:checked + .slider { background-color: #bdc3c7; } 
+        input:checked + .slider:before { transform: translateX(25px); }
+        .slider i { position: absolute; top: 5px; font-size: 10px; z-index: 1; }
+        .fa-moon { left: 8px; color: #fff; } .fa-sun { right: 8px; color: #1a1a1a; opacity: 0; }
+        input:checked + .slider .fa-sun { opacity: 1; }
+
+        /* --- محتوى السلة (فرايحي وانسيابي) --- */
+        .container { flex: 1; display: flex; flex-direction: column; align-items: center; max-width: 900px; margin: 120px auto 40px; padding: 0 20px; width: 100%; }
+
+        .clear-all-box { width: 100%; display: flex; justify-content: flex-end; margin-bottom: 20px; }
+        .btn-clear-all { background: none; border: none; color: #ff4757; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; opacity: 0.7; transition: 0.3s; text-transform: uppercase; font-weight: 600; }
+        .btn-clear-all:hover { opacity: 1; transform: scale(1.05); }
+
+        .cart-item {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            background: var(--glass); border: 1px solid var(--card-border);
+            padding: 20px; border-radius: 20px; margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.4s;
+            animation: fadeInItem 0.5s ease forwards;
+        }
+        @keyframes fadeInItem { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .cart-item:hover { border-color: var(--accent); box-shadow: 0 15px 35px rgba(46, 204, 113, 0.1); }
+
+        .item-info { display: flex; align-items: center; gap: 25px; }
+        .item-info img { width: 90px; height: 90px; object-fit: cover; border-radius: 15px; border: 1px solid var(--card-border); }
+        .item-name-box h3 { font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 5px; color: var(--text-main); }
+        [lang="ar"] .item-name-box h3 { font-family: 'Cairo' !important; font-weight: 600 !important; }
+        .item-price-detail { font-size: 0.9rem; opacity: 0.7; font-family: 'Montserrat'; }
+
+        .qty-controls {
+            display: flex; align-items: center; gap: 15px; background: rgba(0, 0, 0, 0.05);
+            padding: 8px 18px; border-radius: 30px; border: 1px solid var(--card-border);
+        }
+        body.light-mode .qty-controls { background: #fff; }
+
+        .qty-btn { background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 1.2rem; transition: 0.2s; }
+        .qty-btn:hover { color: var(--accent); transform: scale(1.2); }
+        .qty-val { font-family: 'Montserrat', sans-serif; font-weight: 700; min-width: 25px; text-align: center; }
+
+        .item-right-actions { display: flex; align-items: center; gap: 30px; }
+        .delete-item { color: #ff4757; cursor: pointer; opacity: 0.5; transition: 0.3s; font-size: 1.1rem; }
+        .delete-item:hover { opacity: 1; transform: rotate(10deg) scale(1.2); }
+
+        .cart-summary { width: 100%; margin-top: 50px; border-top: 2px solid var(--card-border); padding-top: 40px; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 40px; font-family: 'Cinzel'; font-size: 1.6rem; letter-spacing: 3px; }
+        [lang="ar"] .total-row { font-family: 'Cairo' !important; font-weight: 700 !important; }
+        
+        .checkout-btn {
+            padding: 18px 60px; background: var(--text-main); color: var(--bg-body);
+            border: none; border-radius: 10px; font-weight: 800; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 3px; transition: 0.4s; font-size: 0.9rem;
+        }
+        .checkout-btn:hover { background: var(--accent); color: #fff; transform: translateY(-5px); box-shadow: 0 20px 40px rgba(46, 204, 113, 0.3); }
+
+        .empty-cart-wrapper { text-align: center; padding: 100px 0; }
+        .empty-cart-wrapper i { font-size: 5rem; color: var(--accent); margin-bottom: 30px; opacity: 0.2; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="firstpage.html" class="logo" id="site-logo">Bloom Store</a>
+        <div class="nav-right">
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="firstpage.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="shop.html" data-en="Shop" data-ar="المتجر">Shop</a></li>
+                    <li><a href="wishlist.html" data-en="Wishlist" data-ar="المفضلة">Wishlist</a></li>
+                    <li><a href="cart.html" data-en="Cart" data-ar="السلة">Cart</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right" style="gap: 20px;">
+                <a href="profile.html" class="profile-link" id="profile-icon"><i class="fas fa-user"></i></a>
+                <label class="theme-switch">
+                    <input type="checkbox" id="checkbox" onclick="toggleMode()" />
+                    <div class="slider"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></div>
+                </label>
+                <button class="lang-btn" onclick="toggleLanguage()" id="langSwitcher">AR</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="clearAllSection" class="clear-all-box" style="display:none;">
+            <button class="btn-clear-all" onclick="clearFullCart()">
+                <span data-en="Clear Cart" data-ar="حذف السلة">Clear Cart</span>
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
+        </div>
+        <div id="cartList" style="width: 100%;"></div>
+        <div id="cartSummary" style="display: none; width: 100%;"></div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('bloomLang') || 'en';
+        const flowerPrices = { 'rose': 1.50, 'tulip': 2.50, 'lily': 3.00, 'orchid': 12.00, 'gerbera': 2.00, 'peony': 7.00, 'hydrangea': 6.50, 'carnation': 1.25, 'daisy': 1.00, 'chrysanthemum': 2.00, 'wild': 4.00, 'unique': 3.00 };
+        const translations = { 'rose': { en: 'ROSE', ar: 'جوري' }, 'tulip': { en: 'TULIP', ar: 'توليب' }, 'lily': { en: 'LILY', ar: 'زنبق' }, 'orchid': { en: 'ORCHID', ar: 'أوركيد' }, 'gerbera': { en: 'GERBERA', ar: 'جيربيرا' }, 'peony': { en: 'PEONY', ar: 'بيوني' }, 'hydrangea': { en: 'HYDRANGEA', ar: 'هيدرانجيا' }, 'carnation': { en: 'CARNATION', ar: 'قرنفل' }, 'daisy': { en: 'DAISY', ar: 'أقحوان' }, 'chrysanthemum': { en: 'CHRYSANTHEMUM', ar: 'داوودي' }, 'wild': { en: 'WILD FLORA', ar: 'زهور برية' }, 'unique': { en: 'UNIQUE', ar: 'نادر' } };
+
+        function applyLanguage(l) {
+            document.getElementById('html-tag').setAttribute('lang', l);
+            document.getElementById('langSwitcher').innerText = l === 'en' ? 'AR' : 'EN';
+            document.getElementById('site-logo').innerText = l === 'en' ? 'Bloom Store' : 'شغف';
+            document.querySelectorAll('#nav-menu a').forEach(a => a.innerText = a.getAttribute(`data-${l}`));
+            document.querySelectorAll('[data-en]').forEach(el => el.innerText = el.getAttribute(`data-${l}`));
+            renderCart();
+            document.body.classList.add('loaded');
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartList');
+            const summary = document.getElementById('cartSummary');
+            const clearSection = document.getElementById('clearAllSection');
+            let cart = JSON.parse(localStorage.getItem('bloomCart')) || [];
+            list.innerHTML = ''; summary.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                summary.style.display = 'none'; clearSection.style.display = 'none';
+                list.innerHTML = `<div class="empty-cart-wrapper"><i class="fa-solid fa-basket-shopping"></i><h2>${currentLang === 'en' ? 'Your Cart is Empty' : 'سلتك فارغة تماماً'}</h2></div>`;
+                return;
+            }
+
+            summary.style.display = 'block'; clearSection.style.display = 'flex';
+            cart.forEach((item, idx) => {
+                const price = flowerPrices[item.id] || 0;
+                total += price * item.quantity;
+                let name = translations[item.id] ? translations[item.id][currentLang] : item.id;
+                
+                list.insertAdjacentHTML('beforeend', `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <img src="${item.img || 'images/default.jpg'}">
+                            <div class="item-name-box">
+                                <h3>${name}</h3>
+                                <p class="item-price-detail">${price.toFixed(2)} JD x ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="item-right-actions">
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+                                <span class="qty-val">${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+                            </div>
+                            <span style="font-weight:700; width:90px; text-align:center; font-family:Montserrat;">${(price * item.quantity).toFixed(2)} JD</span>
+                            <i class="fa-solid fa-trash-can delete-item" onclick="deleteItem(${idx})"></i>
+                        </div>
+                    </div>`);
+            });
+
+            summary.innerHTML = `<div class="cart-summary">
+                <div class="total-row">
+                    <span>${currentLang === 'en' ? 'TOTAL' : 'المجموع الإجمالي'}</span>
+                    <span style="color:var(--accent); font-weight:800;">${total.toFixed(2)} JD</span>
+                </div>
+                <div style="text-align:end">
+                    <button class="checkout-btn" onclick="location.href='payment.html'">${currentLang === 'en' ? 'Proceed to Checkout' : 'الذهاب للدفع'}</button>
+                </div>
+            </div>`;
+        }
+
+        function updateQty(i, c) {
+            let cart = JSON.parse(localStorage.getItem('bloomCart'));
+            cart[i].quantity += c;
+            if (cart[i].quantity <= 0) cart.splice(i, 1);
+            localStorage.setItem('bloomCart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function deleteItem(i) {
+            let cart = JSON.parse(localStorage.getItem('bloomCart'));
+            cart.splice(i, 1);
+            localStorage.setItem('bloomCart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function clearFullCart() {
+            if(confirm(currentLang === 'en' ? "Clear entire cart?" : "هل تريد حذف السلة بالكامل؟")) {
+                localStorage.removeItem('bloomCart');
+                renderCart();
+            }
+        }
+
+        function toggleLanguage() { currentLang = currentLang === 'en' ? 'ar' : 'en'; localStorage.setItem('bloomLang', currentLang); applyLanguage(currentLang); }
+        
+        function toggleMode() {
+            const isLight = document.getElementById('checkbox').checked;
+            document.body.classList.toggle('light-mode', isLight);
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('theme') === 'light') document.getElementById('checkbox').checked = true;
+            toggleMode(); applyLanguage(currentLang);
+        });
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>
